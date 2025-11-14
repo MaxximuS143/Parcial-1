@@ -1,30 +1,19 @@
 object P2 {
   def main(args: Array[String]): Unit ={
     def transformarCalificaciones(
-       calificaciones: List[Double],
-       politica: Double => Double
-    ): List[Double] = {
+                                   calificaciones: List[Double]
+                                 )(politica: Double => Double): List[Double] =
       calificaciones.map(politica)
-    }
-  val redondeo: Double => Double =
-  nota => math.round(nota).toDouble
+      
+    val redondear: Double => Double = _.round.toDouble
 
-  val bonificacion: Double => Double = nota => nota + 0.5
+    val bonificar: Double => Double = _ + 0.5
+    val penalizarAltas: Double => Double = x => if (x > 9.0) x - 0.3 else x
 
-  val penalizacion: Double => Double =   nota => if (nota > 9.0) nota - 0.3 else nota
+    transformarCalificaciones(List(8.2, 9.7, 7.9))(redondear)
+    transformarCalificaciones(List(8.2, 9.7, 7.9))(bonificar)
+    transformarCalificaciones(List(8.2, 9.7, 7.9))(penalizarAltas)
 
 
-  
-  val notas = List(8.3, 9.7, 7.5, 10.0)
-
-  val notasRedondeadas = transformarCalificaciones(notas, redondeo)
-  val notasBonificadas = transformarCalificaciones(notas, bonificacion)
-  val notasPenalizadas = transformarCalificaciones(notas, penalizacion)
-
-  println(s"Original:         $notas")
-  println(s"Redondeadas:      $notasRedondeadas")
-  println(s"Bonificadas:      $notasBonificadas")
-  println(s"Penalizadas:      $notasPenalizadas")
-    
   }
 }
